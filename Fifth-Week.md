@@ -109,4 +109,35 @@ public class PC_Controller : MonoBehaviour
         }
     }
 }
+
+
+public class MusicController : MonoBehaviour
+{
+    public AudioSource[] MainGameMusic;
+    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    void Start()
+    {
+        MainGameMusic = GetComponents<AudioSource>();
+        for (int i = 0; i < MainGameMusic.Length; i++)
+        {
+            MainGameMusic[i].playOnAwake = false;
+            MainGameMusic[i].loop = true;
+            if (MainGameMusic[i].clip.name == "Calm_Music")
+            {
+                MainGameMusic[i].Play();
+            }
+            else if (MainGameMusic[i].clip.name != "Calm_Music")
+            {
+                MainGameMusic[i].Stop();
+            }
+        } 
+    }
+
+    // Update is called once per frame
+    void Update()
+    {
+        
+    }
+}
+
  
